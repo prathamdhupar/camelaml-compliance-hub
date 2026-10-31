@@ -94,7 +94,7 @@ function Home() {
       <section className="container-page py-16">
         <SectionHeader eyebrow="Latest AML News" title="What compliance teams are reading." to="/news" cta="All news" />
         <div className="grid gap-5 md:grid-cols-3 md:grid-rows-2">
-          <NewsCard a={news[0]} featured />
+          {news[0] && <NewsCard a={news[0]} featured />}
           {news.slice(1, 5).map((a) => (
             <NewsCard key={a.slug} a={a} />
           ))}
