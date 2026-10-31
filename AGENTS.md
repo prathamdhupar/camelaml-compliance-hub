@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Shared site chrome (header, footer, search, theme toggle) lives in src/components/site and is mounted once in __root.tsx; pages only render their content.
+- All demo copy lives in src/lib/content.ts so it can later be swapped for a real data source in one place.
+- Theme is a `.dark` class on <html> set by an inline head script from localStorage to avoid a flash on load.
