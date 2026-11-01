@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, BookOpen, Clock, FileQuestion, Globe2, Timer } from "lucide-react";
+import { ArrowUpRight, BookOpen, Clock, FileQuestion, Globe2, Search, Timer } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Article } from "@/lib/content";
 import { caseStudies, mockTests, modules } from "@/lib/content";
+import { useModuleProgress } from "@/lib/progress";
+import { SearchX } from "lucide-react";
 
 export function DemoBadge() {
   return (
@@ -60,7 +62,9 @@ export function PageHero({ eyebrow, title, desc, children }: { eyebrow: string; 
 
 export function NewsCard({ a, featured }: { a: Article; featured?: boolean }) {
   return (
-    <article
+    <Link
+      to="/news/$slug"
+      params={{ slug: a.slug }}
       className={`surface-card card-hover group flex flex-col justify-between p-6 ${featured ? "md:row-span-2 md:p-8" : ""}`}
     >
       <div>
@@ -81,19 +85,20 @@ export function NewsCard({ a, featured }: { a: Article; featured?: boolean }) {
           {a.readMins} min read
         </span>
       </div>
-    </article>
+    </Link>
   );
 }
 
-const levelTone: Record<string, string> = {
+export const levelTone: Record<string, string> = {
   Beginner: "bg-success/12 text-success",
   Intermediate: "bg-brand-soft text-brand",
   Advanced: "bg-primary text-primary-foreground",
 };
 
 export function ModuleCard({ m, index }: { m: (typeof modules)[number]; index: number }) {
+  const { pct } = useModuleProgress(m.slug, m.syllabus.length);
   return (
-    <div className="surface-card card-hover flex flex-col p-6">
+    <Link to="/learning/$slug" params={{ slug: m.slug }} className="surface-card card-hover flex flex-col p-6">
       <div className="flex items-center justify-between">
         <span className="font-mono text-sm text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
         <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${levelTone[m.level]}`}>{m.level}</span>
@@ -109,14 +114,16 @@ export function ModuleCard({ m, index }: { m: (typeof modules)[number]; index: n
           <Clock className="h-3.5 w-3.5" />
           {m.hours} hrs
         </span>
+        <span className="ml-auto font-medium text-brand">{pct}% complete</span>
       </div>
-    </div>
+      <ProgressBar value={pct} />
+    </Link>
   );
 }
 
 export function MockTestCard({ t }: { t: (typeof mockTests)[number] }) {
   return (
-    <div className="surface-card card-hover flex flex-col p-7">
+    <Link to="/mock-tests/$slug" params={{ slug: t.slug }} className="surface-card card-hover flex flex-col p-7">
       <p className="eyebrow">{t.difficulty}</p>
       <h3 className="mt-3 text-xl font-semibold">{t.title}</h3>
       <p className="mt-2 flex-1 text-sm text-muted-foreground">{t.note}</p>
@@ -132,13 +139,13 @@ export function MockTestCard({ t }: { t: (typeof mockTests)[number] }) {
           <p className="text-xs text-muted-foreground">Minutes</p>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
 export function CaseCard({ c }: { c: (typeof caseStudies)[number] }) {
   return (
-    <article className="surface-card card-hover group flex flex-col p-7">
+    <Link to="/case-studies/$slug" params={{ slug: c.slug }} className="surface-card card-hover group flex flex-col p-7">
       <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>{c.region}</span>
         <span className="rounded-full border border-border px-2.5 py-0.5">{c.tag}</span>
@@ -150,7 +157,7 @@ export function CaseCard({ c }: { c: (typeof caseStudies)[number] }) {
         <span className="font-medium text-foreground">Key lesson: </span>
         {c.lesson}
       </p>
-    </article>
+    </Link>
   );
 }
 
@@ -159,5 +166,83 @@ export function ComingSoon({ what }: { what: string }) {
     <div className="mt-10 rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
       {what} will be available once accounts and content management are connected.
     </div>
+  );
+}
+
+export function ProgressBar({ value, className = "mt-3" }: { value: number; className?: string }) {
+  return (
+    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-muted ${className}`}>
+      <div className="h-full rounded-full bg-brand transition-all duration-500" style={{ width: `${value}%` }} />
+    </div>
+  );
+}
+
+export function LevelBadge({ level }: { level: string }) {
+  return (
+    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${levelTone[level] ?? "bg-muted text-muted-foreground"}`}>
+      {level}
+    </span>
+  );
+}
+
+export function Chips({ options, value, onChange, label }: { options: string[]; value: string; onChange: (v: string) => void; label?: string }) {
+  return (
+    <div className="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={label}>
+      {label && <span className="shrink-0 text-xs font-medium text-muted-foreground">{label}</span>}
+      {options.map((c) => (
+        <button
+          key={c}
+          onClick={() => onChange(c)}
+          className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm transition-colors ${value === c ? "bg-primary text-primary-foreground" : "border border-border bg-surface hover:bg-muted"}`}
+        >
+          {c}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function SearchField({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  return (
+    <div className="flex max-w-md items-center gap-3 rounded-full border border-border bg-surface px-4 shadow-card">
+      <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="h-11 w-full bg-transparent text-sm outline-hidden" />
+    </div>
+  );
+}
+
+export function EmptyState({ title, onReset }: { title: string; onReset?: () => void }) {
+  return (
+    <div className="col-span-full flex flex-col items-center rounded-2xl border border-dashed border-border px-6 py-16 text-center">
+      <SearchX className="h-8 w-8 text-muted-foreground" />
+      <p className="mt-3 font-medium">{title}</p>
+      {onReset && (
+        <button onClick={onReset} className="mt-3 text-sm font-medium text-brand">
+          Clear filters
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function DetailNotFound({ what, to, label }: { what: string; to: string; label: string }) {
+  return (
+    <div className="container-page grid min-h-[50vh] place-items-center py-20 text-center">
+      <div>
+        <p className="eyebrow">Not found</p>
+        <h1 className="mt-3 text-3xl font-semibold">This {what} doesn't exist.</h1>
+        <Link to={to} className="mt-6 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">
+          {label}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export function BackLink({ to, label }: { to: string; label: string }) {
+  return (
+    <Link to={to} className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+      ← {label}
+    </Link>
   );
 }
