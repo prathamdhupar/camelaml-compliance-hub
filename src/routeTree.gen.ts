@@ -10,11 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
+import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
+import { Route as KnowledgeCentreIndexRouteImport } from './routes/knowledge-centre.index'
+import { Route as KnowledgeCentreSlugRouteImport } from './routes/knowledge-centre.$slug'
+import { Route as LearningIndexRouteImport } from './routes/learning.index'
+import { Route as LearningSlugRouteImport } from './routes/learning.$slug'
+import { Route as MockTestsIndexRouteImport } from './routes/mock-tests.index'
+import { Route as MockTestsSlugRouteImport } from './routes/mock-tests.$slug'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
+import { Route as QuizzesIndexRouteImport } from './routes/quizzes.index'
+import { Route as QuizzesSlugRouteImport } from './routes/quizzes.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignInRoute = SignInRouteImport.update({
@@ -22,31 +40,189 @@ const SignInRoute = SignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseStudiesIndexRoute = CaseStudiesIndexRouteImport.update({
+  id: '/case-studies/',
+  path: '/case-studies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
+  id: '/case-studies/$slug',
+  path: '/case-studies/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeCentreIndexRoute = KnowledgeCentreIndexRouteImport.update({
+  id: '/knowledge-centre/',
+  path: '/knowledge-centre/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeCentreSlugRoute = KnowledgeCentreSlugRouteImport.update({
+  id: '/knowledge-centre/$slug',
+  path: '/knowledge-centre/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningIndexRoute = LearningIndexRouteImport.update({
+  id: '/learning/',
+  path: '/learning/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningSlugRoute = LearningSlugRouteImport.update({
+  id: '/learning/$slug',
+  path: '/learning/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MockTestsIndexRoute = MockTestsIndexRouteImport.update({
+  id: '/mock-tests/',
+  path: '/mock-tests/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MockTestsSlugRoute = MockTestsSlugRouteImport.update({
+  id: '/mock-tests/$slug',
+  path: '/mock-tests/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizzesIndexRoute = QuizzesIndexRouteImport.update({
+  id: '/quizzes/',
+  path: '/quizzes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizzesSlugRoute = QuizzesSlugRouteImport.update({
+  id: '/quizzes/$slug',
+  path: '/quizzes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/sign-in': typeof SignInRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/knowledge-centre/$slug': typeof KnowledgeCentreSlugRoute
+  '/learning/$slug': typeof LearningSlugRoute
+  '/mock-tests/$slug': typeof MockTestsSlugRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/quizzes/$slug': typeof QuizzesSlugRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
+  '/knowledge-centre/': typeof KnowledgeCentreIndexRoute
+  '/learning/': typeof LearningIndexRoute
+  '/mock-tests/': typeof MockTestsIndexRoute
+  '/news/': typeof NewsIndexRoute
+  '/quizzes/': typeof QuizzesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/sign-in': typeof SignInRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/knowledge-centre/$slug': typeof KnowledgeCentreSlugRoute
+  '/learning/$slug': typeof LearningSlugRoute
+  '/mock-tests/$slug': typeof MockTestsSlugRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/quizzes/$slug': typeof QuizzesSlugRoute
+  '/case-studies': typeof CaseStudiesIndexRoute
+  '/knowledge-centre': typeof KnowledgeCentreIndexRoute
+  '/learning': typeof LearningIndexRoute
+  '/mock-tests': typeof MockTestsIndexRoute
+  '/news': typeof NewsIndexRoute
+  '/quizzes': typeof QuizzesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/sign-in': typeof SignInRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
+  '/knowledge-centre/$slug': typeof KnowledgeCentreSlugRoute
+  '/learning/$slug': typeof LearningSlugRoute
+  '/mock-tests/$slug': typeof MockTestsSlugRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/quizzes/$slug': typeof QuizzesSlugRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
+  '/knowledge-centre/': typeof KnowledgeCentreIndexRoute
+  '/learning/': typeof LearningIndexRoute
+  '/mock-tests/': typeof MockTestsIndexRoute
+  '/news/': typeof NewsIndexRoute
+  '/quizzes/': typeof QuizzesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/sign-in'
+    | '/case-studies/$slug'
+    | '/knowledge-centre/$slug'
+    | '/learning/$slug'
+    | '/mock-tests/$slug'
+    | '/news/$slug'
+    | '/quizzes/$slug'
+    | '/case-studies/'
+    | '/knowledge-centre/'
+    | '/learning/'
+    | '/mock-tests/'
+    | '/news/'
+    | '/quizzes/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in'
-  id: '__root__' | '/' | '/sign-in'
+  to:
+    | '/'
+    | '/about'
+    | '/sign-in'
+    | '/case-studies/$slug'
+    | '/knowledge-centre/$slug'
+    | '/learning/$slug'
+    | '/mock-tests/$slug'
+    | '/news/$slug'
+    | '/quizzes/$slug'
+    | '/case-studies'
+    | '/knowledge-centre'
+    | '/learning'
+    | '/mock-tests'
+    | '/news'
+    | '/quizzes'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/sign-in'
+    | '/case-studies/$slug'
+    | '/knowledge-centre/$slug'
+    | '/learning/$slug'
+    | '/mock-tests/$slug'
+    | '/news/$slug'
+    | '/quizzes/$slug'
+    | '/case-studies/'
+    | '/knowledge-centre/'
+    | '/learning/'
+    | '/mock-tests/'
+    | '/news/'
+    | '/quizzes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   SignInRoute: typeof SignInRoute
+  CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
+  KnowledgeCentreSlugRoute: typeof KnowledgeCentreSlugRoute
+  LearningSlugRoute: typeof LearningSlugRoute
+  MockTestsSlugRoute: typeof MockTestsSlugRoute
+  NewsSlugRoute: typeof NewsSlugRoute
+  QuizzesSlugRoute: typeof QuizzesSlugRoute
+  CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
+  KnowledgeCentreIndexRoute: typeof KnowledgeCentreIndexRoute
+  LearningIndexRoute: typeof LearningIndexRoute
+  MockTestsIndexRoute: typeof MockTestsIndexRoute
+  NewsIndexRoute: typeof NewsIndexRoute
+  QuizzesIndexRoute: typeof QuizzesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +234,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-in': {
       id: '/sign-in'
       path: '/sign-in'
@@ -65,12 +248,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case-studies/': {
+      id: '/case-studies/'
+      path: '/case-studies'
+      fullPath: '/case-studies/'
+      preLoaderRoute: typeof CaseStudiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-studies/$slug': {
+      id: '/case-studies/$slug'
+      path: '/case-studies/$slug'
+      fullPath: '/case-studies/$slug'
+      preLoaderRoute: typeof CaseStudiesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge-centre/': {
+      id: '/knowledge-centre/'
+      path: '/knowledge-centre'
+      fullPath: '/knowledge-centre/'
+      preLoaderRoute: typeof KnowledgeCentreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge-centre/$slug': {
+      id: '/knowledge-centre/$slug'
+      path: '/knowledge-centre/$slug'
+      fullPath: '/knowledge-centre/$slug'
+      preLoaderRoute: typeof KnowledgeCentreSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning/': {
+      id: '/learning/'
+      path: '/learning'
+      fullPath: '/learning/'
+      preLoaderRoute: typeof LearningIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning/$slug': {
+      id: '/learning/$slug'
+      path: '/learning/$slug'
+      fullPath: '/learning/$slug'
+      preLoaderRoute: typeof LearningSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mock-tests/': {
+      id: '/mock-tests/'
+      path: '/mock-tests'
+      fullPath: '/mock-tests/'
+      preLoaderRoute: typeof MockTestsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mock-tests/$slug': {
+      id: '/mock-tests/$slug'
+      path: '/mock-tests/$slug'
+      fullPath: '/mock-tests/$slug'
+      preLoaderRoute: typeof MockTestsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quizzes/': {
+      id: '/quizzes/'
+      path: '/quizzes'
+      fullPath: '/quizzes/'
+      preLoaderRoute: typeof QuizzesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quizzes/$slug': {
+      id: '/quizzes/$slug'
+      path: '/quizzes/$slug'
+      fullPath: '/quizzes/$slug'
+      preLoaderRoute: typeof QuizzesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   SignInRoute: SignInRoute,
+  CaseStudiesSlugRoute: CaseStudiesSlugRoute,
+  KnowledgeCentreSlugRoute: KnowledgeCentreSlugRoute,
+  LearningSlugRoute: LearningSlugRoute,
+  MockTestsSlugRoute: MockTestsSlugRoute,
+  NewsSlugRoute: NewsSlugRoute,
+  QuizzesSlugRoute: QuizzesSlugRoute,
+  CaseStudiesIndexRoute: CaseStudiesIndexRoute,
+  KnowledgeCentreIndexRoute: KnowledgeCentreIndexRoute,
+  LearningIndexRoute: LearningIndexRoute,
+  MockTestsIndexRoute: MockTestsIndexRoute,
+  NewsIndexRoute: NewsIndexRoute,
+  QuizzesIndexRoute: QuizzesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
