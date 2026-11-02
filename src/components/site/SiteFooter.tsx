@@ -17,6 +17,9 @@ export function SiteFooter() {
             CamelAML is an education and intelligence platform for anti-money laundering and KYC professionals,
             from first-year analysts to MLROs.
           </p>
+          <Link to="/about" className="mt-3 inline-block text-sm font-medium text-brand">
+            Our mission →
+          </Link>
         </div>
         <div>
           <h4 className="text-sm font-semibold">Explore</h4>
