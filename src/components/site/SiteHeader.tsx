@@ -69,7 +69,7 @@ export function SiteHeader() {
       {open && (
         <div className="animate-page-in h-[calc(100dvh-3.5rem)] border-t border-border bg-background xl:hidden">
           <nav className="container-page flex flex-col py-4">
-            {[...navItems, { to: "/sign-in", label: "Sign In" } as const].map((n) => (
+            {[...navItems, { to: "/about", label: "About" } as const, { to: "/sign-in", label: "Sign In" } as const].map((n) => (
               <Link
                 key={n.to}
                 to={n.to}

@@ -15,3 +15,13 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+describe("Every page route resolves", () => {
+  const paths = ["/news", "/news/fatf-grey-list-review", "/learning", "/learning/edd", "/quizzes", "/quizzes/sanctions", "/mock-tests", "/mock-tests/nism-xxiv", "/case-studies", "/case-studies/mule-network", "/knowledge-centre", "/knowledge-centre/pmla", "/about", "/sign-in"];
+  for (const p of paths) {
+    it(`matches ${p}`, () => {
+      const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+      expect(router.matchRoutes(p).at(-1)?.routeId).not.toBe(rootRouteId);
+    });
+  }
+});
