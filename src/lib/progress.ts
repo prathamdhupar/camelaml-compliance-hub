@@ -14,7 +14,9 @@ const read = (): Store => {
 
 export function useModuleProgress(slug: string, total: number) {
   const [done, setDone] = useState<number[]>([]);
-  useEffect(() => setDone(read()[slug] ?? []), [slug]);
+  useEffect(() => {
+    setDone(read()[slug] ?? []);
+  }, [slug]);
   const toggle = (i: number) => {
     const s = read();
     const cur = new Set(s[slug] ?? []);
