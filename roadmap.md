@@ -1,9 +1,9 @@
 # Roadmap
-- [ ] News portal + article pages
-- [ ] Learning centre + module pages with progress
-- [ ] Quizzes + interactive quiz
-- [ ] Mock exams + exam interface
-- [ ] Investigation lab + case workspace
-- [ ] Knowledge centre + topic pages
-- [ ] About page
-- [ ] Test every route
+- [x] News portal + article pages
+- [x] Learning centre + module pages with progress
+- [x] Quizzes + interactive quiz
+- [x] Mock exams + exam interface
+- [x] Investigation lab + case workspace
+- [x] Knowledge centre + topic pages
+- [x] About page
+- [x] Test every route
