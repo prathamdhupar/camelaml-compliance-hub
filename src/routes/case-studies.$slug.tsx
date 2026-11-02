@@ -31,7 +31,9 @@ function CasePage() {
   const [decision, setDecision] = useState<string | null>(null);
   const [showFlags, setShowFlags] = useState(false);
 
-  useEffect(() => setNotes(localStorage.getItem(noteKey) ?? ""), [noteKey]);
+  useEffect(() => {
+    setNotes(localStorage.getItem(noteKey) ?? "");
+  }, [noteKey]);
   useEffect(() => {
     localStorage.setItem(noteKey, notes);
   }, [noteKey, notes]);
