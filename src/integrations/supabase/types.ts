@@ -581,12 +581,39 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_mock_test_questions: {
+        Args: { _slug: string }
+        Returns: {
+          id: string
+          options: Json
+          position: number
+          prompt: string
+          topic: string
+        }[]
+      }
+      get_quiz_questions: {
+        Args: { _slug: string }
+        Returns: {
+          id: string
+          options: Json
+          position: number
+          prompt: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      submit_mock_test_attempt: {
+        Args: { _answers: Json; _duration_secs?: number; _slug: string }
+        Returns: Json
+      }
+      submit_quiz_attempt: {
+        Args: { _answers: Json; _slug: string }
+        Returns: Json
       }
     }
     Enums: {
