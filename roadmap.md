@@ -7,3 +7,5 @@
 - [x] Knowledge centre + topic pages
 - [x] About page
 - [x] Test every route
+- [x] Step 3A: backend foundation (tables, roles, RLS)
+- [ ] Step 3B: real sign-in and saving progress to accounts
