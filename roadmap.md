@@ -8,4 +8,5 @@
 - [x] About page
 - [x] Test every route
 - [x] Step 3A: backend foundation (tables, roles, RLS)
+- [x] Step 3A: server-side scoring + security review
 - [ ] Step 3B: real sign-in and saving progress to accounts
