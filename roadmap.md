@@ -9,4 +9,6 @@
 - [x] Test every route
 - [x] Step 3A: backend foundation (tables, roles, RLS)
 - [x] Step 3A: server-side scoring + security review
-- [ ] Step 3B: real sign-in and saving progress to accounts
+- [x] Step 3B: real sign-in, profiles, protected account + admin pages
+- [ ] Step 3B test: full signup → confirm → login run with a real inbox (needs user)
+- [ ] Save quiz/exam progress to accounts
