@@ -8,9 +8,10 @@ import { supabase } from "@/integrations/supabase/client";
 type Mode = "signin" | "signup" | "forgot";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    redirect: typeof s.redirect === "string" && s.redirect.startsWith("/") && !s.redirect.startsWith("//") ? s.redirect : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>): { redirect?: string } => {
+    const r = s["redirect"];
+    return typeof r === "string" && r.startsWith("/") && !r.startsWith("//") ? { redirect: r } : {};
+  },
   head: () => ({
     meta: [
       { title: "Sign In or Create Account — CamelAML" },
@@ -58,7 +59,7 @@ function AuthPage() {
     setNotice(null);
     const f = new FormData(e.currentTarget);
     const email = emailSchema.safeParse(f.get("email"));
-    if (!email.success) return setError(email.error.issues[0].message);
+    if (!email.success) return setError(email.error.issues[0]?.message ?? "Invalid email");
     setLoading(true);
     try {
       if (mode === "forgot") {
@@ -70,7 +71,7 @@ function AuthPage() {
         return;
       }
       const pw = passwordSchema.safeParse(f.get("password"));
-      if (!pw.success) return setError(pw.error.issues[0].message);
+      if (!pw.success) return setError(pw.error.issues[0]?.message ?? "Invalid password");
       if (mode === "signup") {
         const name = String(f.get("name") ?? "").trim().slice(0, 100);
         if (!name) return setError("Enter your name");

@@ -39,7 +39,7 @@ export function SiteHeader() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    navigate({ to: "/auth", search: { redirect: undefined }, replace: true });
+    navigate({ to: "/auth", replace: true });
   }
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -70,7 +70,7 @@ export function SiteHeader() {
               <button onClick={signOut} className="rounded-full px-3 py-1.5 text-[13px] text-muted-foreground hover:text-foreground">Sign out</button>
             </div>
           ) : (
-            <Link to="/auth" search={{ redirect: undefined }} className="ml-1 hidden rounded-full bg-primary px-4 py-1.5 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-85 sm:inline-flex">
+            <Link to="/auth" className="ml-1 hidden rounded-full bg-primary px-4 py-1.5 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-85 sm:inline-flex">
               Sign In
             </Link>
           ))}
@@ -100,7 +100,7 @@ export function SiteHeader() {
             {user ? (
               <button onClick={signOut} className="border-b border-border py-4 text-left text-2xl font-semibold tracking-tight text-muted-foreground">Sign out</button>
             ) : (
-              <Link to="/auth" search={{ redirect: undefined }} onClick={() => setOpen(false)} className="border-b border-border py-4 text-2xl font-semibold tracking-tight text-muted-foreground">Sign In</Link>
+              <Link to="/auth" onClick={() => setOpen(false)} className="border-b border-border py-4 text-2xl font-semibold tracking-tight text-muted-foreground">Sign In</Link>
             )}
           </nav>
         </div>
