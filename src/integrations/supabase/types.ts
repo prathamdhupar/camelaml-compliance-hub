@@ -242,12 +242,49 @@ export type Database = {
           },
         ]
       }
+      mock_test_sessions: {
+        Row: {
+          attempt_id: string | null
+          id: string
+          mock_test_id: string
+          started_at: string
+          submitted_at: string | null
+          user_id: string
+        }
+        Insert: {
+          attempt_id?: string | null
+          id?: string
+          mock_test_id: string
+          started_at?: string
+          submitted_at?: string | null
+          user_id: string
+        }
+        Update: {
+          attempt_id?: string | null
+          id?: string
+          mock_test_id?: string
+          started_at?: string
+          submitted_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mock_test_sessions_mock_test_id_fkey"
+            columns: ["mock_test_id"]
+            isOneToOne: false
+            referencedRelation: "mock_tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mock_tests: {
         Row: {
           created_at: string
           description: string | null
+          difficulty: string | null
           duration_mins: number | null
           id: string
+          instructions: Json
           is_published: boolean
           pass_mark: number | null
           slug: string
@@ -257,8 +294,10 @@ export type Database = {
         Insert: {
           created_at?: string
           description?: string | null
+          difficulty?: string | null
           duration_mins?: number | null
           id?: string
+          instructions?: Json
           is_published?: boolean
           pass_mark?: number | null
           slug: string
@@ -268,8 +307,10 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string | null
+          difficulty?: string | null
           duration_mins?: number | null
           id?: string
+          instructions?: Json
           is_published?: boolean
           pass_mark?: number | null
           slug?: string
@@ -497,6 +538,7 @@ export type Database = {
           category: string | null
           created_at: string
           description: string | null
+          est_mins: number | null
           id: string
           is_published: boolean
           level: Database["public"]["Enums"]["content_level"] | null
@@ -508,6 +550,7 @@ export type Database = {
           category?: string | null
           created_at?: string
           description?: string | null
+          est_mins?: number | null
           id?: string
           is_published?: boolean
           level?: Database["public"]["Enums"]["content_level"] | null
@@ -519,6 +562,7 @@ export type Database = {
           category?: string | null
           created_at?: string
           description?: string | null
+          est_mins?: number | null
           id?: string
           is_published?: boolean
           level?: Database["public"]["Enums"]["content_level"] | null
@@ -607,8 +651,38 @@ export type Database = {
         }
         Returns: boolean
       }
+      list_published_mock_tests: {
+        Args: never
+        Returns: {
+          description: string
+          difficulty: string
+          duration_mins: number
+          instructions: Json
+          pass_mark: number
+          question_count: number
+          slug: string
+          title: string
+        }[]
+      }
+      list_published_quizzes: {
+        Args: never
+        Returns: {
+          category: string
+          description: string
+          est_mins: number
+          level: Database["public"]["Enums"]["content_level"]
+          question_count: number
+          slug: string
+          title: string
+        }[]
+      }
+      start_mock_test: { Args: { _slug: string }; Returns: Json }
       submit_mock_test_attempt: {
         Args: { _answers: Json; _duration_secs?: number; _slug: string }
+        Returns: Json
+      }
+      submit_mock_test_session: {
+        Args: { _answers: Json; _session_id: string }
         Returns: Json
       }
       submit_quiz_attempt: {
