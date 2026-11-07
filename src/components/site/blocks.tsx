@@ -121,7 +121,7 @@ export function ModuleCard({ m, index }: { m: (typeof modules)[number]; index: n
   );
 }
 
-export function MockTestCard({ t }: { t: (typeof mockTests)[number] }) {
+export function MockTestCard({ t }: { t: { slug: string; title: string; difficulty: string; note: string; questions: number; mins: number } }) {
   return (
     <Link to="/mock-tests/$slug" params={{ slug: t.slug }} className="surface-card card-hover flex flex-col p-7">
       <p className="eyebrow">{t.difficulty}</p>
