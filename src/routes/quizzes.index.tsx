@@ -1,17 +1,32 @@
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileQuestion, Timer } from "lucide-react";
 import { useState } from "react";
 import { Chips, EmptyState, LevelBadge, PageHero } from "@/components/site/blocks";
 import { Button } from "@/components/ui/button";
-import { quizzes } from "@/lib/content";
+import { listQuizzes } from "@/lib/assessments.functions";
 import { pageMeta } from "@/lib/seo";
+
+const quizzesQuery = queryOptions({ queryKey: ["quizzes"], queryFn: () => listQuizzes() });
 
 export const Route = createFileRoute("/quizzes/")({
   head: () => pageMeta("AML Quizzes", "Scenario-based AML, KYC, sanctions and crypto quizzes at beginner, intermediate and advanced levels."),
+  loader: ({ context }) => context.queryClient.ensureQueryData(quizzesQuery),
   component: QuizzesPage,
+  pendingComponent: () => <p className="container-page py-20 text-center text-muted-foreground">Loading quizzes…</p>,
+  errorComponent: () => (
+    <div className="container-page py-20 text-center">
+      <p className="font-medium">Quizzes couldn't be loaded right now.</p>
+      <button className="mt-3 text-sm font-medium text-brand" onClick={() => window.location.reload()}>
+        Try again
+      </button>
+    </div>
+  ),
+  notFoundComponent: () => <p className="container-page py-20 text-center">No quizzes found.</p>,
 });
 
 function QuizzesPage() {
+  const { data: quizzes } = useSuspenseQuery(quizzesQuery);
   const [level, setLevel] = useState("All");
   const [topic, setTopic] = useState("All");
   const list = quizzes.filter((q) => (level === "All" || q.level === level) && (topic === "All" || q.topic === topic));
@@ -34,7 +49,7 @@ function QuizzesPage() {
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{q.desc}</p>
               <div className="mt-5 flex gap-4 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
-                  <FileQuestion className="h-3.5 w-3.5" /> {q.questionIds.length} questions
+                  <FileQuestion className="h-3.5 w-3.5" /> {q.questionCount} questions
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Timer className="h-3.5 w-3.5" /> ~{q.mins} min
@@ -49,11 +64,15 @@ function QuizzesPage() {
           ))}
           {list.length === 0 && (
             <EmptyState
-              title="No quizzes match."
-              onReset={() => {
-                setLevel("All");
-                setTopic("All");
-              }}
+              title={quizzes.length === 0 ? "No quizzes are published yet." : "No quizzes match."}
+              onReset={
+                quizzes.length === 0
+                  ? undefined
+                  : () => {
+                      setLevel("All");
+                      setTopic("All");
+                    }
+              }
             />
           )}
         </div>
